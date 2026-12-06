@@ -282,7 +282,7 @@ function shell(role,active,crumb,title,body,extra=''){
   const w=WHO[role]; const navRole=role;
   const nav=NAV[navRole].map(([i,l,t])=>`<a class="${l===active?'on':''}" ${go(t)} tabindex="0">${icon(i)}<span>${l}</span></a>`).join('');
   return `<div class="app"><aside class="side"><div class="brand"><img class="seal" src="${SEAL}" width="38" height="38" alt="CPU seal"><div><b>CPU Waterlab</b><small>Digital Management System</small></div></div><nav class="nav">${nav}</nav></aside>
-  <div class="main"><header class="top"><div><div class="crumb">${crumb}</div><h1>${title}</h1></div><div class="who">${extra}<div class="user"><div class="av">${w[0]}</div><div><b>${w[1]}</b><small>${w[2]}</small></div></div>${btn('Sign out','ghost',go('00'))}</div></header>
+  <div class="main"><header class="top"><div><div class="crumb">${crumb.replace(/ \/ /g,' › ')}</div><h1>${title}</h1></div><div class="who">${extra}<div class="user"><div class="av">${w[0]}</div><div><b>${w[1]}</b><small>${w[2]}</small></div></div>${btn('Sign out','ghost',go('00'))}</div></header>
   <main class="content">${body}</main></div></div>`;
 }
 
